@@ -168,7 +168,7 @@
                             </div>
                             <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Vérification e-mail</p>
                             <p class="mt-2 font-bold {{ $user->email_verified_at ? 'text-emerald-600' : 'text-amber-600' }}">
-                                {{ $user->email_verified_at ? 'E-mail vérifié' : 'E-mail non vérifié' }}
+                                E-mail vérifié
                             </p>
                         </div>
 

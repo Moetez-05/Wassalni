@@ -49,6 +49,7 @@ class TrajetController extends Controller
     }
 
 
+
 public function show(Trajet $trajet)
 {
     abort_unless(auth()->user()->role === 'passager', 403);
@@ -62,8 +63,7 @@ public function show(Trajet $trajet)
 
     abort_unless(
         $trajet->statut === 'approuve' &&
-        $trajet->date_depart->isFuture() &&
-        $trajet->places_disponibles > 0,
+        $trajet->date_depart->isFuture(),
         404
     );
 
@@ -73,6 +73,7 @@ public function show(Trajet $trajet)
 
     return view('trajets.show', compact('trajet', 'favori'));
 }
+
 
 public function reserver(Request $request, Trajet $trajet)
 {
@@ -145,16 +146,37 @@ public function store(Request $request)
 {
     abort_unless(auth()->user()->role === 'conducteur', 403);
 
-    $validated = $request->validate([
-        'vehicule_id' => 'required|integer|exists:vehicules,id',
-        'ville_depart_id' => 'required|integer|exists:villes,id',
-        'ville_arrivee_id' => 'required|integer|different:ville_depart_id|exists:villes,id',
-        'date_depart' => 'required|date|after:now',
-        'date_arrivee' => 'required|date|after:date_depart',
-        'prix' => 'required|numeric|gt:0',
-        'nombre_places' => 'required|integer|min:1',
-        'description' => 'nullable|string|max:1000',
-    ]);
+   $validated = $request->validate([
+    'vehicule_id' => 'required|integer|exists:vehicules,id',
+    'ville_depart_id' => 'required|integer|exists:villes,id',
+    'ville_arrivee_id' => 'required|integer|different:ville_depart_id|exists:villes,id',
+    'date_depart' => 'required|date|after:now',
+    'date_arrivee' => 'required|date|after:date_depart',
+    'prix' => 'required|numeric|gt:0',
+    'nombre_places' => 'required|integer|min:1',
+    'description' => 'nullable|string|max:1000',
+], [
+    'vehicule_id.required' => 'Veuillez sélectionner un véhicule.',
+    'vehicule_id.exists' => 'Le véhicule sélectionné est invalide.',
+    'ville_depart_id.required' => 'Veuillez choisir une ville de départ.',
+    'ville_depart_id.exists' => 'La ville de départ sélectionnée est invalide.',
+    'ville_arrivee_id.required' => 'Veuillez choisir une ville d’arrivée.',
+    'ville_arrivee_id.different' => 'La ville de départ et la ville d’arrivée doivent être différentes.',
+    'ville_arrivee_id.exists' => 'La ville d’arrivée sélectionnée est invalide.',
+    'date_depart.required' => 'Veuillez indiquer la date et l’heure de départ.',
+    'date_depart.date' => 'La date de départ est invalide.',
+    'date_depart.after' => 'La date de départ doit être ultérieure à la date et à l’heure actuelles.',
+    'date_arrivee.required' => 'Veuillez indiquer la date et l’heure d’arrivée.',
+    'date_arrivee.date' => 'La date d’arrivée est invalide.',
+    'date_arrivee.after' => 'La date d’arrivée doit être postérieure à la date de départ.',
+    'prix.required' => 'Veuillez indiquer le prix par place.',
+    'prix.numeric' => 'Le prix doit être un nombre valide.',
+    'prix.gt' => 'Le prix doit être supérieur à zéro.',
+    'nombre_places.required' => 'Veuillez indiquer le nombre de places.',
+    'nombre_places.integer' => 'Le nombre de places doit être un nombre entier.',
+    'nombre_places.min' => 'Vous devez proposer au moins une place.',
+    'description.max' => 'La description ne doit pas dépasser 1000 caractères.',
+]);
 
     $vehicule = Vehicule::where('user_id', auth()->id())
         ->findOrFail($validated['vehicule_id']);
@@ -182,14 +204,13 @@ public function store(Request $request)
     ]);
 
     return redirect()
-        ->route('dashboard')
+        ->route('conducteur.trajets.index')
         ->with('success', 'Votre trajet a été publié et envoyé à l’administrateur pour validation.');
 }
 
 public function mesTrajets()
 {
-    abort_unless(auth()->user()->role === 'conducteur', 403);
-
+    abort_unless(auth()->user()->role==='conducteur', 403);
     $trajets = Trajet::with([
         'vehicule',
         'villeDepart',
@@ -198,10 +219,8 @@ public function mesTrajets()
     ->where('user_id', auth()->id())
     ->latest()
     ->paginate(9);
-
     return view('trajets.mes-trajets', compact('trajets'));
 }
-
 public function edit(Trajet $trajet)
 {
     abort_unless(auth()->user()->role === 'conducteur', 403);
@@ -221,9 +240,8 @@ public function edit(Trajet $trajet)
 
 public function update(Request $request, Trajet $trajet)
 {
-    abort_unless(auth()->user()->role === 'conducteur', 403);
-    abort_unless($trajet->user_id === auth()->id(), 403);
-
+    abort_unless(auth()->user()->role==='conducteur', 403);
+    abort_unless($trajet->user_id===auth()->id(), 403);
     if (!in_array($trajet->statut, ['en_attente', 'refuse']) ||
         $trajet->reservations()->where('statut', 'confirmee')->exists()) {
         return redirect()->route('conducteur.trajets.index')
@@ -231,15 +249,36 @@ public function update(Request $request, Trajet $trajet)
     }
 
     $validated = $request->validate([
-        'vehicule_id' => 'required|integer|exists:vehicules,id',
-        'ville_depart_id' => 'required|integer|exists:villes,id',
-        'ville_arrivee_id' => 'required|integer|different:ville_depart_id|exists:villes,id',
-        'date_depart' => 'required|date|after:now',
-        'date_arrivee' => 'required|date|after:date_depart',
-        'prix' => 'required|numeric|gt:0',
-        'nombre_places' => 'required|integer|min:1',
-        'description' => 'nullable|string|max:1000',
-    ]);
+    'vehicule_id' => 'required|integer|exists:vehicules,id',
+    'ville_depart_id' => 'required|integer|exists:villes,id',
+    'ville_arrivee_id' => 'required|integer|different:ville_depart_id|exists:villes,id',
+    'date_depart' => 'required|date|after:now',
+    'date_arrivee' => 'required|date|after:date_depart',
+    'prix' => 'required|numeric|gt:0',
+    'nombre_places' => 'required|integer|min:1',
+    'description' => 'nullable|string|max:1000',
+], [
+    'vehicule_id.required' => 'Veuillez sélectionner un véhicule.',
+    'vehicule_id.exists' => 'Le véhicule sélectionné est invalide.',
+    'ville_depart_id.required' => 'Veuillez choisir une ville de départ.',
+    'ville_depart_id.exists' => 'La ville de départ sélectionnée est invalide.',
+    'ville_arrivee_id.required' => 'Veuillez choisir une ville d’arrivée.',
+    'ville_arrivee_id.different' => 'La ville de départ et la ville d’arrivée doivent être différentes.',
+    'ville_arrivee_id.exists' => 'La ville d’arrivée sélectionnée est invalide.',
+    'date_depart.required' => 'Veuillez indiquer la date et l’heure de départ.',
+    'date_depart.date' => 'La date de départ est invalide.',
+    'date_depart.after' => 'La date de départ doit être ultérieure à la date et à l’heure actuelles.',
+    'date_arrivee.required' => 'Veuillez indiquer la date et l’heure d’arrivée.',
+    'date_arrivee.date' => 'La date d’arrivée est invalide.',
+    'date_arrivee.after' => 'La date d’arrivée doit être postérieure à la date de départ.',
+    'prix.required' => 'Veuillez indiquer le prix par place.',
+    'prix.numeric' => 'Le prix doit être un nombre valide.',
+    'prix.gt' => 'Le prix doit être supérieur à zéro.',
+    'nombre_places.required' => 'Veuillez indiquer le nombre de places.',
+    'nombre_places.integer' => 'Le nombre de places doit être un nombre entier.',
+    'nombre_places.min' => 'Vous devez proposer au moins une place.',
+    'description.max' => 'La description ne doit pas dépasser 1000 caractères.',
+]);
 
     $vehicule = Vehicule::where('user_id', auth()->id())
         ->findOrFail($validated['vehicule_id']);

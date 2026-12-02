@@ -188,18 +188,81 @@
                         @endif
                     </div>
 
-                    <div class="rounded-3xl border border-[#E7EEEB] bg-white p-7 shadow-sm">
-                        <h2 class="text-xl font-bold text-[#123D3A]">Votre conducteur</h2>
-                        <div class="mt-5 flex items-center gap-4">
-                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDF3EC] text-xl font-bold text-[#168B78]">
-                                {{ strtoupper(substr($trajet->conducteur->name, 0, 1)) }}
-                            </div>
-                            <div>
-                                <p class="font-bold text-[#263B38]">{{ $trajet->conducteur->name }}</p>
-                                <p class="mt-1 text-sm text-gray-500">Conducteur Wassalni</p>
-                            </div>
+            <div x-data="{ afficherInfos: false }"
+            class="rounded-3xl border border-[#E7EEEB] bg-white p-7 shadow-sm transition hover:shadow-md">
+
+            <button type="button"
+                @click="afficherInfos = !afficherInfos"
+                class="flex w-full items-center justify-between text-left">
+
+                <div>
+                    <h2 class="text-xl font-bold text-[#123D3A]">
+                        Votre conducteur
+                    </h2>
+
+                    <div class="mt-5 flex items-center gap-4">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDF3EC] text-xl font-bold text-[#168B78]">
+                            {{ strtoupper(substr($trajet->conducteur->name, 0, 1)) }}
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-[#263B38]">
+                                {{ $trajet->conducteur->name }}
+                            </p>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Conducteur Wassalni
+                            </p>
                         </div>
                     </div>
+                </div>
+
+                <svg class="h-6 w-6 shrink-0 text-[#168B78] transition-transform duration-300"
+                    :class="{ 'rotate-180': afficherInfos }"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+                </svg>
+            </button>
+
+        <div x-show="afficherInfos"x-collapseclass="mt-6 space-y-4 border-t border-gray-100 pt-6">
+        <div class="flex items-center gap-4 rounded-2xl bg-[#F5F8F7] p-4">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF3EC] text-[#168B78]">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m3 7 9 6 9-6"/>
+                </svg>
+            </div>
+            <div class="min-w-0">
+                <p class="text-xs text-gray-500">Adresse e-mail</p>
+                <a href="mailto:{{ $trajet->conducteur->email }}"
+                    class="break-all font-semibold text-[#168B78] hover:underline">
+                    {{ $trajet->conducteur->email }}
+                </a>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4 rounded-2xl bg-[#F5F8F7] p-4">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF3EC] text-[#168B78]">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>
+                </svg>
+            </div>
+            <div>
+                <p class="text-xs text-gray-500">Numéro de téléphone</p>
+                <a href="tel:{{ $trajet->conducteur->telephone }}"
+                    class="font-semibold text-[#168B78] hover:underline">
+                    {{ $trajet->conducteur->telephone }}
+                </a>
+            </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#F0F8F5] p-4 text-sm leading-6 text-[#35645B]">
+            Vous pouvez contacter votre conducteur par téléphone ou par e-mail pour obtenir plus d'informations sur le trajet.
+        </div>
+    </div>
+</div>
+
+
+                   
                 </div>
 
                 <div class="lg:col-span-2">

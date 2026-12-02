@@ -1,4 +1,11 @@
 
+@if(session('success'))
+    <div class="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700">
+            {{ session('success') }}
+        </div>
+    </div>
+@endif
 <x-app-layout>
     <div class="py-10">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

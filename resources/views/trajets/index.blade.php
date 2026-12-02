@@ -84,14 +84,7 @@
 
                 @if ($trajets->isEmpty())
                     <div class="rounded-2xl border border-dashed border-[#C9DDD6] bg-white px-6 py-16 text-center">
-                        <div class="flex justify-center text-[#168B78]">
-                            <svg class="h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14l1-6-2-5H6l-2 5 1 6Z"/>
-                                <path stroke-linecap="round" d="M5 11h14M7 17v2m10-2v2"/>
-                                <circle cx="7.5" cy="14" r="1"/>
-                                <circle cx="16.5" cy="14" r="1"/>
-                            </svg>
-                        </div>
+                        
                         <h3 class="mt-4 text-lg font-bold text-[#123D3A]">Aucun trajet disponible</h3>
                         <p class="mt-2 text-sm text-gray-500">Essayez de modifier vos critères de recherche.</p>
                     </div>

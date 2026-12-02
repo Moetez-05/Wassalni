@@ -80,6 +80,24 @@
 
                 <div class="space-y-5">
                     @foreach($reservations as $reservation)
+
+                        @if(!$reservation->trajet)
+                            <div class="rounded-2xl border border-orange-200 bg-orange-50 p-5">
+                                <div class="flex items-center gap-3">
+                                    <svg class="h-6 w-6 shrink-0 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-bold text-orange-800">Trajet indisponible</p>
+                                        <p class="mt-1 text-sm text-orange-700">
+                                            Le trajet associé à la réservation #{{ $reservation->id }} n'existe plus.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            @continue
+                        @endif
+
                         <div class="overflow-hidden rounded-3xl border border-[#E7EEEB] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
                             <div class="flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center">

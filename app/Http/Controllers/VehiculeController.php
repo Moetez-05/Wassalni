@@ -36,6 +36,27 @@ class VehiculeController extends Controller
             'immatriculation' => 'required|string|max:50|unique:vehicules,immatriculation',
             'nombre_places' => 'required|integer|min:1',
             'couleur' => 'required|string|max:50',
+        ], [
+            'marque.required' => 'Veuillez saisir la marque du véhicule.',
+            'marque.string' => 'La marque doit être un texte valide.',
+            'marque.max' => 'La marque ne doit pas dépasser 100 caractères.',
+
+            'modele.required' => 'Veuillez saisir le modèle du véhicule.',
+            'modele.string' => 'Le modèle doit être un texte valide.',
+            'modele.max' => 'Le modèle ne doit pas dépasser 100 caractères.',
+
+            'immatriculation.required' => 'Veuillez saisir le numéro d’immatriculation.',
+            'immatriculation.string' => 'Le numéro d’immatriculation est invalide.',
+            'immatriculation.max' => 'Le numéro d’immatriculation ne doit pas dépasser 50 caractères.',
+            'immatriculation.unique' => 'Ce numéro d’immatriculation est déjà utilisé.',
+
+            'nombre_places.required' => 'Veuillez indiquer le nombre de places.',
+            'nombre_places.integer' => 'Le nombre de places doit être un nombre entier.',
+            'nombre_places.min' => 'Le véhicule doit avoir au moins une place.',
+
+            'couleur.required' => 'Veuillez saisir la couleur du véhicule.',
+            'couleur.string' => 'La couleur doit être un texte valide.',
+            'couleur.max' => 'La couleur ne doit pas dépasser 50 caractères.',
         ]);
 
         $validated['user_id'] = auth()->id();
@@ -71,6 +92,27 @@ class VehiculeController extends Controller
             ],
             'nombre_places' => 'required|integer|min:1',
             'couleur' => 'required|string|max:50',
+        ], [
+            'marque.required' => 'Veuillez saisir la marque du véhicule.',
+            'marque.string' => 'La marque doit être un texte valide.',
+            'marque.max' => 'La marque ne doit pas dépasser 100 caractères.',
+
+            'modele.required' => 'Veuillez saisir le modèle du véhicule.',
+            'modele.string' => 'Le modèle doit être un texte valide.',
+            'modele.max' => 'Le modèle ne doit pas dépasser 100 caractères.',
+
+            'immatriculation.required' => 'Veuillez saisir le numéro d’immatriculation.',
+            'immatriculation.string' => 'Le numéro d’immatriculation est invalide.',
+            'immatriculation.max' => 'Le numéro d’immatriculation ne doit pas dépasser 50 caractères.',
+            'immatriculation.unique' => 'Ce numéro d’immatriculation est déjà utilisé.',
+
+            'nombre_places.required' => 'Veuillez indiquer le nombre de places.',
+            'nombre_places.integer' => 'Le nombre de places doit être un nombre entier.',
+            'nombre_places.min' => 'Le véhicule doit avoir au moins une place.',
+
+            'couleur.required' => 'Veuillez saisir la couleur du véhicule.',
+            'couleur.string' => 'La couleur doit être un texte valide.',
+            'couleur.max' => 'La couleur ne doit pas dépasser 50 caractères.',
         ]);
 
         $vehicule->update($validated);

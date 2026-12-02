@@ -204,9 +204,6 @@
                         </label>
                         <select id="statut" name="statut" required
                                 class="w-full rounded-xl border-[#DCE7E2] bg-white px-4 py-3 text-sm text-gray-700 focus:border-[#168B78] focus:ring-[#168B78]">
-                            <option value="en_attente" @selected(old('statut', $reclamation->statut) === 'en_attente')>
-                                En attente
-                            </option>
                             <option value="traitee" @selected(old('statut', $reclamation->statut) === 'traitee')>
                                 Traitée
                             </option>

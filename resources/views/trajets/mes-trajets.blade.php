@@ -108,7 +108,7 @@
                                         <circle cx="12" cy="12" r="9"/>
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
                                     </svg>
-                                    <span>Départ : <strong class="text-gray-800">{{ $trajet->date_depart->format('H:i') }}</strong></span>
+                                    <span>Départ : <strong class="text-gray-800">{{ $trajet->date_depart->format('d/m/Y à H:i') }}</strong></span>
                                 </div>
 
                                 <div class="flex items-center gap-3">
@@ -116,7 +116,7 @@
                                         <rect x="3" y="5" width="18" height="16" rx="2"/>
                                         <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/>
                                     </svg>
-                                    <span>Arrivée : <strong class="text-gray-800">{{ $trajet->date_arrivee->format('d/m/Y à H:i') }}</strong></span>
+                                    <span>Arrivée Estimée : <strong class="text-gray-800">{{ $trajet->date_arrivee->format('d/m/Y à H:i') }}</strong></span>
                                 </div>
 
                                 <div class="flex items-center gap-3">

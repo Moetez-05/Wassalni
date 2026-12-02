@@ -13,10 +13,6 @@
         </div>
     </div>
 
-    <form id="send-verification" method="post" action="{{ route('verification.send') }}">
-        @csrf
-    </form>
-
     <form method="post" action="{{ route('profile.update') }}" class="space-y-5">
         @csrf
         @method('patch')
@@ -35,25 +31,6 @@
                 value="{{ old('email', $user->email) }}"
                 class="form-input" required autocomplete="username">
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
-
-            @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-                <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
-                    <p class="text-sm font-medium text-amber-800">
-                        Votre adresse e-mail n'est pas encore vérifiée.
-                    </p>
-
-                    <button form="send-verification"
-                        class="mt-2 text-sm font-semibold text-[#168B78] hover:underline">
-                        Renvoyer l'e-mail de vérification
-                    </button>
-
-                    @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 text-sm font-semibold text-green-700">
-                            Un nouveau lien de vérification a été envoyé.
-                        </p>
-                    @endif
-                </div>
-            @endif
         </div>
 
         <div class="flex flex-wrap items-center gap-4 border-t border-gray-100 pt-5">

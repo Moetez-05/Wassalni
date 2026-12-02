@@ -14,11 +14,6 @@ class CompteActif
         $user = $request->user();
 
         if ($user && $user->statut_compte !== 'actif') {
-            if (!$user->hasVerifiedEmail()) {
-                return redirect()->route('verification.notice')
-                    ->with('status', 'Veuillez confirmer votre adresse e-mail.');
-            }
-
             Auth::logout();
 
             $request->session()->invalidate();
@@ -26,7 +21,9 @@ class CompteActif
 
             return redirect()->route('login')
                 ->withErrors([
-                    'email' => 'Votre compte n’est pas activé ou a été bloqué.',
+                    'email' => $user->statut_compte === 'bloque'
+                        ? 'Votre compte est bloqué. Veuillez contacter l’administration.'
+                        : 'Votre compte est en attente d’activation par l’administration.',
                 ]);
         }
 

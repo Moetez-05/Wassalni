@@ -37,7 +37,7 @@ class ReservationController extends Controller
                 ->firstOrFail();
 
             if ($reservation->statut !== 'confirmee') {
-                abort(403, 'Cette réservation est déjà annulée.');
+                abort(403, 'Cette réservation ne peut plus être annulée car elle est déjà traitée.');
             }
 
             $trajet = Trajet::whereKey($reservation->trajet_id)
@@ -45,7 +45,7 @@ class ReservationController extends Controller
                 ->firstOrFail();
 
             if ($trajet->date_depart->isPast()) {
-                abort(403, 'Vous ne pouvez plus annuler cette réservation.');
+                abort(403, 'Impossible d’annuler cette réservation : la date de départ est déjà passée.');
             }
 
             $reservation->update([
@@ -61,22 +61,21 @@ class ReservationController extends Controller
     }
 
     public function recues()
-{
-    abort_unless(auth()->user()->role === 'conducteur', 403);
+    {
+        abort_unless(auth()->user()->role === 'conducteur', 403);
 
-    $reservations = Reservation::with([
-        'user',
-        'trajet.vehicule',
-        'trajet.villeDepart',
-        'trajet.villeArrivee',
-    ])
-    ->whereHas('trajet', function ($query) {
-        $query->where('user_id', auth()->id());
-    })
-    ->latest()
-    ->paginate(10);
+        $reservations = Reservation::with([
+            'user',
+            'trajet.vehicule',
+            'trajet.villeDepart',
+            'trajet.villeArrivee',
+        ])
+        ->whereHas('trajet', function ($query) {
+            $query->where('user_id', auth()->id());
+        })
+        ->latest()
+        ->paginate(10);
 
-    return view('conducteur.reservations.index', compact('reservations'));
+        return view('conducteur.reservations.index', compact('reservations'));
+    }
 }
-}
-

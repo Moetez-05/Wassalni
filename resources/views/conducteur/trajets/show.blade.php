@@ -143,9 +143,12 @@
                                                 <p class="mt-1 text-sm text-gray-500">
                                                     {{ $reservation->user->email }}
                                                 </p>
-                                                <p class="mt-1 text-sm text-gray-500">
-                                                    {{ $reservation->user->telephone ?? 'Téléphone non renseigné' }}
-                                                </p>
+                                                 
+                                                    <a href="tel:{{ $reservation->user->telephone }}"
+                                                    class="mt-1 block font-medium text-[#168B78] hover:underline">
+                                                        {{ $reservation->user->telephone }}
+                                                    </a>
+                                            
                                             </div>
 
                                             <div class="sm:text-right">

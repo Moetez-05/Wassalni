@@ -21,7 +21,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::middleware(['auth', 'verified', 'compte.actif'])->group(function () {
+Route::middleware(['auth', 'compte.actif'])->group(function () {
 
    
 Route::get('/dashboard', function () {
@@ -30,7 +30,6 @@ Route::get('/dashboard', function () {
     if ($user->role === 'conducteur') {
         $statsConducteur = [
             'trajetsPublies' => $user->trajets()->count(),
-
             'vehicules' => $user->vehicules()->count(),
 
             'passagersTransportes' => \App\Models\Reservation::where('statut', 'confirmee')
@@ -93,7 +92,7 @@ Route::get('/dashboard', function () {
     Route::patch('/mes-trajets/{trajet}/terminer', [TrajetController::class, 'terminer'])->name('conducteur.trajets.terminer');
 });
 
-Route::middleware(['auth', 'verified', 'compte.actif'])
+Route::middleware(['auth',  'compte.actif'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

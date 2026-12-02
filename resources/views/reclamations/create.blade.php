@@ -57,19 +57,19 @@
                             <label for="sujet" class="mb-2 block text-sm font-semibold text-slate-700">
                                 Sujet <span class="text-red-500">*</span>
                             </label>
-                            <div class="relative">
-                            
-                                <input
-                                    type="text"
-                                    id="sujet"
-                                    name="sujet"
-                                    value="{{ old('sujet') }}"
-                                    maxlength="255"
-                                    required
-                                    placeholder="Ex. : Problème avec une réservation"
-                                    class="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10"
-                                >
-                            </div>
+                            <input
+                                type="text"
+                                id="sujet"
+                                name="sujet"
+                                value="{{ old('sujet') }}"
+                                maxlength="255"
+                                required
+                                placeholder="Ex. : Problème avec une réservation"
+                                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10 @error('sujet') border-red-400 @enderror"
+                            >
+                            @error('sujet')
+                                <p class="mt-2 text-sm font-medium text-red-600">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div class="grid gap-6 sm:grid-cols-2">
@@ -80,7 +80,7 @@
                                 <select
                                     id="user_concerne_id"
                                     name="user_concerne_id"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-700 outline-none transition hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-700 outline-none transition hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10 @error('user_concerne_id') border-red-400 @enderror"
                                 >
                                     <option value="">Aucun utilisateur</option>
                                     @foreach ($users as $user)
@@ -89,6 +89,9 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                @error('user_concerne_id')
+                                    <p class="mt-2 text-sm font-medium text-red-600">{{ $message }}</p>
+                                @enderror
                                 <p class="mt-2 text-xs text-slate-400">Optionnel</p>
                             </div>
 
@@ -99,7 +102,7 @@
                                 <select
                                     id="trajet_id"
                                     name="trajet_id"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-700 outline-none transition hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-700 outline-none transition hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10 @error('trajet_id') border-red-400 @enderror"
                                 >
                                     <option value="">Aucun trajet</option>
                                     @foreach ($trajets as $trajet)
@@ -109,6 +112,9 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                @error('trajet_id')
+                                    <p class="mt-2 text-sm font-medium text-red-600">{{ $message }}</p>
+                                @enderror
                                 <p class="mt-2 text-xs text-slate-400">Optionnel</p>
                             </div>
                         </div>
@@ -127,8 +133,11 @@
                                 required
                                 minlength="10"
                                 placeholder="Décrivez votre problème, les circonstances et les informations qui pourraient nous aider..."
-                                class="w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-4 text-sm leading-7 text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10"
+                                class="w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-4 text-sm leading-7 text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#168B78] focus:ring-4 focus:ring-[#168B78]/10 @error('message') border-red-400 @enderror"
                             >{{ old('message') }}</textarea>
+                            @error('message')
+                                <p class="mt-2 text-sm font-medium text-red-600">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div class="flex items-start gap-3 rounded-xl bg-[#F3F8F6] p-4">

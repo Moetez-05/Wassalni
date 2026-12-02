@@ -62,12 +62,26 @@ class ReclamationController extends Controller
             403
         );
 
-        $validated = $request->validate([
-            'sujet' => 'required|string|max:255',
-            'message' => 'required|string|min:10',
-            'user_concerne_id' => 'nullable|integer|exists:users,id',
-            'trajet_id' => 'nullable|integer|exists:trajets,id',
-        ]);
+       $validated = $request->validate([
+                    'sujet' => 'required|string|max:255',
+                    'message' => 'required|string|min:10',
+                    'user_concerne_id' => 'nullable|integer|exists:users,id',
+                    'trajet_id' => 'nullable|integer|exists:trajets,id',
+                ], [
+                    'sujet.required' => 'Veuillez saisir le sujet de votre réclamation.',
+                    'sujet.string' => 'Le sujet doit être un texte valide.',
+                    'sujet.max' => 'Le sujet ne doit pas dépasser 255 caractères.',
+
+                    'message.required' => 'Veuillez décrire votre problème.',
+                    'message.string' => 'Le message doit être un texte valide.',
+                    'message.min' => 'Votre message doit contenir au moins 10 caractères.',
+
+                    'user_concerne_id.integer' => 'L’utilisateur sélectionné est invalide.',
+                    'user_concerne_id.exists' => 'L’utilisateur sélectionné n’existe pas.',
+
+                    'trajet_id.integer' => 'Le trajet sélectionné est invalide.',
+                    'trajet_id.exists' => 'Le trajet sélectionné n’existe pas.',
+                ]);
 
         if (!empty($validated['user_concerne_id'])) {
             abort_if(
