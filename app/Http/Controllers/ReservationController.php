@@ -43,7 +43,6 @@ class ReservationController extends Controller
             $trajet = Trajet::whereKey($reservation->trajet_id)
                 ->lockForUpdate()
                 ->firstOrFail();
-
             if ($trajet->date_depart->isPast()) {
                 abort(403, 'Impossible d’annuler cette réservation : la date de départ est déjà passée.');
             }

@@ -27,7 +27,7 @@ class ReclamationController extends Controller
 
         return view('reclamations.index', compact('reclamations'));
     }
-
+   //affiche le formulaire de création d'une réclamation.
     public function create()
     {
         abort_unless(

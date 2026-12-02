@@ -77,6 +77,7 @@ class TrajetController extends Controller
 
         return back()->with('success', 'Le trajet a été supprimé avec succès.');
     }
+    //fonction t3 trajet marquer comme terminé t3 conducteur 
     public function terminer(Trajet $trajet)
 {
     abort_unless(auth()->user()->role === 'conducteur', 403);

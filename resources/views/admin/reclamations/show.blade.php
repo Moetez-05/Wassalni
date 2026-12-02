@@ -40,7 +40,7 @@
 
             @if($errors->any())
                 <div class="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
-                    <p class="font-bold">Une erreur est survenue.</p>
+                    <p class="font-bold">Veuillez corriger les erreurs suivantes :</p>
                     <ul class="mt-2 list-inside list-disc space-y-1">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -90,42 +90,24 @@
 
                         <div class="mt-5 grid gap-6 sm:grid-cols-2">
                             <div class="rounded-xl border border-[#E7EEEB] bg-[#FAFCFB] p-4">
-                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                                    Déposée par
-                                </p>
-                                <p class="mt-2 font-bold text-[#123D3A]">
-                                    {{ $reclamation->user->name ?? 'Utilisateur supprimé' }}
-                                </p>
-                                <p class="mt-1 break-all text-sm text-gray-500">
-                                    {{ $reclamation->user->email ?? 'E-mail indisponible' }}
-                                </p>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Déposée par</p>
+                                <p class="mt-2 font-bold text-[#123D3A]">{{ $reclamation->user->name ?? 'Utilisateur supprimé' }}</p>
+                                <p class="mt-1 break-all text-sm text-gray-500">{{ $reclamation->user->email ?? 'E-mail indisponible' }}</p>
                             </div>
 
                             <div class="rounded-xl border border-[#E7EEEB] bg-[#FAFCFB] p-4">
-                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                                    Date de dépôt
-                                </p>
-                                <p class="mt-2 font-bold text-[#123D3A]">
-                                    {{ $reclamation->created_at?->format('d/m/Y') ?? 'Non disponible' }}
-                                </p>
-                                <p class="mt-1 text-sm text-gray-500">
-                                    {{ $reclamation->created_at?->format('H:i') ?? '' }}
-                                </p>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Date de dépôt</p>
+                                <p class="mt-2 font-bold text-[#123D3A]">{{ $reclamation->created_at?->format('d/m/Y') ?? 'Non disponible' }}</p>
+                                <p class="mt-1 text-sm text-gray-500">{{ $reclamation->created_at?->format('H:i') ?? '' }}</p>
                             </div>
 
                             <div class="rounded-xl border border-[#E7EEEB] bg-[#FAFCFB] p-4">
-                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                                    Personne concernée
-                                </p>
-                                <p class="mt-2 font-bold text-[#123D3A]">
-                                    {{ $reclamation->userConcerne->name ?? 'Aucun utilisateur concerné' }}
-                                </p>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Personne concernée</p>
+                                <p class="mt-2 font-bold text-[#123D3A]">{{ $reclamation->userConcerne->name ?? 'Aucun utilisateur concerné' }}</p>
                             </div>
 
                             <div class="rounded-xl border border-[#E7EEEB] bg-[#FAFCFB] p-4">
-                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">
-                                    Trajet concerné
-                                </p>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-gray-400">Trajet concerné</p>
                                 @if($reclamation->trajet)
                                     <p class="mt-2 font-bold text-[#123D3A]">
                                         {{ $reclamation->trajet->villeDepart->nom ?? 'Départ inconnu' }}
@@ -133,9 +115,7 @@
                                         {{ $reclamation->trajet->villeArrivee->nom ?? 'Arrivée inconnue' }}
                                     </p>
                                 @else
-                                    <p class="mt-2 text-sm font-medium text-gray-500">
-                                        Aucun trajet associé
-                                    </p>
+                                    <p class="mt-2 text-sm font-medium text-gray-500">Aucun trajet associé</p>
                                 @endif
                             </div>
                         </div>
@@ -186,24 +166,26 @@
 
             <div class="overflow-hidden rounded-2xl border border-[#E7EEEB] bg-white shadow-sm">
                 <div class="border-b border-[#E7EEEB] px-6 py-6 sm:px-8">
-                    <h2 class="text-xl font-extrabold text-[#123D3A]">
-                        Traitement de la réclamation
-                    </h2>
+                    <h2 class="text-xl font-extrabold text-[#123D3A]">Traitement de la réclamation</h2>
                     <p class="mt-1 text-sm text-gray-500">
                         Modifiez le statut et rédigez une réponse destinée à l'utilisateur.
                     </p>
                 </div>
 
-                <form action="{{ route('admin.reclamations.update', $reclamation) }}" method="POST" class="space-y-6 p-6 sm:p-8">
+                <form action="{{ route('admin.reclamations.update', $reclamation) }}" method="POST" class="space-y-6 p-6 sm:p-8" id="reclamation-form">
                     @csrf
                     @method('PATCH')
 
                     <div>
                         <label for="statut" class="mb-2 block text-sm font-bold text-gray-700">
-                            Statut de la réclamation
+                            Statut de la réclamation <span class="text-red-500">*</span>
                         </label>
+
                         <select id="statut" name="statut" required
-                                class="w-full rounded-xl border-[#DCE7E2] bg-white px-4 py-3 text-sm text-gray-700 focus:border-[#168B78] focus:ring-[#168B78]">
+                                class="w-full rounded-xl border-[#DCE7E2] bg-white px-4 py-3 text-sm text-gray-700 focus:border-[#168B78] focus:ring-[#168B78] @error('statut') border-red-500 @enderror">
+                            <option value="en_attente" @selected(old('statut', $reclamation->statut) === 'en_attente')>
+                                En attente
+                            </option>
                             <option value="traitee" @selected(old('statut', $reclamation->statut) === 'traitee')>
                                 Traitée
                             </option>
@@ -211,22 +193,33 @@
                                 Rejetée
                             </option>
                         </select>
+
+                        @error('statut')
+                            <p class="mt-2 text-sm font-medium text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
                         <label for="reponse" class="mb-2 block text-sm font-bold text-gray-700">
                             Réponse de l'administration
+                            <span id="required-star" class="text-red-500">*</span>
                         </label>
+
                         <textarea id="reponse" name="reponse" rows="6"
+                                  minlength="10"
+                                  maxlength="2000"
                                   placeholder="Rédigez une réponse claire et professionnelle à l'utilisateur..."
-                                  class="w-full rounded-xl border-[#DCE7E2] bg-white px-4 py-3 text-sm leading-6 text-gray-700 placeholder:text-gray-400 focus:border-[#168B78] focus:ring-[#168B78]">{{ old('reponse', $reclamation->reponse) }}</textarea>
-                        <p class="mt-2 text-xs text-gray-400">
-                            Une réponse est obligatoire pour marquer une réclamation comme traitée ou rejetée.
-                        </p>
+                                  class="w-full rounded-xl border-[#DCE7E2] bg-white px-4 py-3 text-sm leading-6 text-gray-700 placeholder:text-gray-400 focus:border-[#168B78] focus:ring-[#168B78] @error('reponse') border-red-500 @enderror">{{ old('reponse', $reclamation->reponse) }}</textarea>
+
+                        <div class="mt-2 flex flex-wrap justify-between gap-2">
+                            <p id="reponse-help" class="text-xs text-gray-400">
+                                La réponse doit contenir entre 10 et 2000 caractères.
+                            </p>
+                            <p class="text-xs font-medium text-gray-400">
+                                <span id="char-count">0</span>/2000
+                            </p>
+                        </div>
                         @error('reponse')
-                            <p class="mt-2 text-sm font-medium text-red-600">{{ $message }}</p>
-                        @enderror
-                        @error('statut')
                             <p class="mt-2 text-sm font-medium text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
@@ -250,4 +243,38 @@
 
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const statut = document.getElementById('statut');
+            const reponse = document.getElementById('reponse');
+            const compteur = document.getElementById('char-count');
+            const aide = document.getElementById('reponse-help');
+            const etoile = document.getElementById('required-star');
+
+            function actualiserFormulaire() {
+                const enAttente = statut.value === 'en_attente';
+
+                reponse.required = !enAttente;
+                reponse.disabled = enAttente;
+                reponse.classList.toggle('bg-gray-100', enAttente);
+
+                etoile.style.display = enAttente ? 'none' : 'inline';
+                aide.textContent = enAttente
+                    ? 'Aucune réponse obligatoire lorsque la réclamation est en attente.'
+                    : 'La réponse doit contenir entre 10 et 2000 caractères.';
+
+                actualiserCompteur();
+            }
+
+            function actualiserCompteur() {
+                compteur.textContent = reponse.value.length;
+            }
+
+            statut.addEventListener('change', actualiserFormulaire);
+            reponse.addEventListener('input', actualiserCompteur);
+
+            actualiserFormulaire();
+        });
+    </script>
 </x-app-layout>

@@ -40,6 +40,24 @@
                 </div>
             @endif
 
+            @if($errors->any())
+                <div class="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+                    <div class="flex items-start gap-3">
+                        <svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0z"/>
+                        </svg>
+                        <div>
+                            <p class="font-bold">Veuillez corriger les erreurs suivantes :</p>
+                            <ul class="mt-2 list-inside list-disc space-y-1">
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 <div class="rounded-2xl border border-[#E7EEEB] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                     <div class="flex items-center justify-between">
@@ -113,13 +131,24 @@
                             </p>
                         </div>
 
-                        <form method="GET" action="{{ route('admin.reclamations.index') }}" class="flex flex-col gap-2 sm:flex-row">
+                        <form method="GET" action="{{ route('admin.reclamations.index') }}" class="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+
+                            <input
+                                type="text"
+                                name="recherche"
+                                value="{{ request('recherche') }}"
+                                minlength="2"
+                                maxlength="100"
+                                placeholder="Rechercher..."
+                                class="min-w-[200px] rounded-xl border-[#DCE7E2] bg-white px-4 py-2.5 text-sm text-gray-700 placeholder:text-gray-400 focus:border-[#168B78] focus:ring-[#168B78]"
+                            >
+
                             <select name="statut"
                                     class="min-w-[190px] rounded-xl border-[#DCE7E2] bg-white px-4 py-2.5 text-sm text-gray-700 focus:border-[#168B78] focus:ring-[#168B78]">
                                 <option value="">Tous les statuts</option>
-                                <option value="en_attente" {{ request('statut') === 'en_attente' ? 'selected' : '' }}>En attente</option>
-                                <option value="traitee" {{ request('statut') === 'traitee' ? 'selected' : '' }}>Traitée</option>
-                                <option value="rejetee" {{ request('statut') === 'rejetee' ? 'selected' : '' }}>Rejetée</option>
+                                <option value="en_attente" @selected(request('statut') === 'en_attente')>En attente</option>
+                                <option value="traitee" @selected(request('statut') === 'traitee')>Traitée</option>
+                                <option value="rejetee" @selected(request('statut') === 'rejetee')>Rejetée</option>
                             </select>
 
                             <button type="submit"
@@ -130,7 +159,7 @@
                                 Filtrer
                             </button>
 
-                            @if(request()->filled('statut'))
+                            @if(request()->filled('statut') || request()->filled('recherche'))
                                 <a href="{{ route('admin.reclamations.index') }}"
                                    class="rounded-xl border border-[#DCE7E2] px-5 py-2.5 text-center text-sm font-semibold text-gray-600 transition hover:bg-gray-50">
                                     Réinitialiser
@@ -236,7 +265,7 @@
                                         <p class="mt-2 text-sm text-gray-400">
                                             Aucune réclamation ne correspond aux critères sélectionnés.
                                         </p>
-                                        @if(request()->filled('statut'))
+                                        @if(request()->filled('statut') || request()->filled('recherche'))
                                             <a href="{{ route('admin.reclamations.index') }}"
                                                class="mt-4 inline-flex rounded-lg bg-[#168B78] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#123D3A]">
                                                 Afficher toutes les réclamations

@@ -55,7 +55,7 @@ class AvisController extends Controller
 {
     abort_unless(auth()->user()->role === 'conducteur', 403);
 
-    $avis = \App\Models\Avis::with([
+    $avis = Avis::with([
         'passager',
         'trajet.villeDepart',
         'trajet.villeArrivee',

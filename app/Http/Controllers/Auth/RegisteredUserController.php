@@ -60,7 +60,6 @@ class RegisteredUserController extends Controller
         return view('auth.register', compact('step', 'data'));
     }
 
-    // Étape 1 : choix du rôle
     public function storeStep1(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -159,7 +158,6 @@ class RegisteredUserController extends Controller
 
         session()->put('inscription.email', $validated['email']);
         session()->put('inscription.password', Crypt::encryptString($validated['password']));
-
         return redirect()->route('register.step5');
     }
 
@@ -203,8 +201,7 @@ class RegisteredUserController extends Controller
                     'max:255',
                     'unique:users,email',],
             'password' => [
-                'required',
-                Rules\Password::min(8)->letters()->numbers(),
+                'required',Rules\Password::min(8)->letters()->numbers(),
             ],
         ], [
             'role.required' => 'Le rôle est obligatoire.',

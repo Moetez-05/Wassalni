@@ -14,7 +14,7 @@ class LoginRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return true;//koll 3andhom authorization chya3mlou login
     }
 
     public function rules(): array
@@ -27,27 +27,29 @@ class LoginRequest extends FormRequest
 
     public function authenticate(): void
     {
-        $this->ensureIsNotRateLimited();
+        $this->ensureIsNotRateLimited();//verifier si le user a depasser le nombre de tentative de login (5 tentatives)
+        
 
         $user = User::where('email', $this->input('email'))->first();
 
         if (!$user) {
             RateLimiter::hit($this->throttleKey());
+            //augmenter nombre t3 tentative de login de user li mawjoud fel base de donnée
 
             throw ValidationException::withMessages([
                 'email' => 'Aucun compte ne correspond à cette adresse e-mail.',
             ]);
         }
 
-        if (!Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        if (!Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {//Auth::attempt() method tchouf si l'email w le mot de passe li 3mlou login s7i7ine wla la
             RateLimiter::hit($this->throttleKey());
-
             throw ValidationException::withMessages([
                 'password' => 'Le mot de passe est incorrect.',
             ]);
         }
 
         RateLimiter::clear($this->throttleKey());
+        //mettre le compteur de tentative de login a 0 ba3d ma3mel login
 
         if ($user->statut_compte === 'en_attente') {
             Auth::logout();

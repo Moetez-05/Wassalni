@@ -22,12 +22,9 @@ class UtilisateurController extends Controller
             'role' => 'nullable|in:passager,conducteur,admin',
             'statut' => 'nullable|in:en_attente,actif,bloque',
         ]);
-
         $query = User::query()->latest();
-
         if ($request->filled('recherche')) {
             $recherche = $request->recherche;
-
             $query->where(function ($q) use ($recherche) {
                 $q->where('name', 'like', "%{$recherche}%")
                     ->orWhere('email', 'like', "%{$recherche}%")
@@ -45,7 +42,7 @@ class UtilisateurController extends Controller
 
         $utilisateurs = $query->paginate(10)->withQueryString();
 
-        $statistiques = [
+        $statistiques=[
             'total' => User::count(),
             'passagers' => User::where('role', 'passager')->count(),
             'conducteurs' => User::where('role', 'conducteur')->count(),

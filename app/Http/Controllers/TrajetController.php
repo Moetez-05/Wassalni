@@ -9,7 +9,8 @@ use App\Models\Vehicule;
 
 class TrajetController extends Controller
 {
-    public function index(Request $request)
+
+    public function index(Request $request)//affiche les trajets
     {
         $request->validate([
             'ville_depart_id' => 'nullable|integer|exists:villes,id',
@@ -50,7 +51,7 @@ class TrajetController extends Controller
 
 
 
-public function show(Trajet $trajet)
+public function show(Trajet $trajet) //affiche les détails d'un trajet
 {
     abort_unless(auth()->user()->role === 'passager', 403);
 
@@ -75,7 +76,7 @@ public function show(Trajet $trajet)
 }
 
 
-public function reserver(Request $request, Trajet $trajet)
+public function reserver(Request $request, Trajet $trajet)//permet de réserver un trajet
 {
     abort_unless(auth()->user()->role === 'passager', 403);
 
@@ -126,7 +127,7 @@ public function reserver(Request $request, Trajet $trajet)
         ->with('success', 'Votre réservation a été confirmée avec succès !');
 }
 
-public function create()
+public function create()//affiche le formulaire de création d'un trajet
 {
     abort_unless(auth()->user()->role === 'conducteur', 403);
 
@@ -221,7 +222,7 @@ public function mesTrajets()
     ->paginate(9);
     return view('trajets.mes-trajets', compact('trajets'));
 }
-public function edit(Trajet $trajet)
+public function edit(Trajet $trajet)//affiche le formaulaire de modification trajet
 {
     abort_unless(auth()->user()->role === 'conducteur', 403);
     abort_unless($trajet->user_id === auth()->id(), 403);
@@ -322,7 +323,7 @@ public function destroy(Trajet $trajet)
     return redirect()->route('conducteur.trajets.index')
         ->with('success', 'Votre trajet a été supprimé avec succès.');
 }
-public function details(Trajet $trajet)
+public function details(Trajet $trajet)//Consulter les détails de son trajet et ses réservations
 {
     abort_unless(auth()->user()->role === 'conducteur', 403);
     abort_unless($trajet->user_id === auth()->id(), 403);

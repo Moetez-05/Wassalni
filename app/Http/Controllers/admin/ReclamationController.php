@@ -17,9 +17,20 @@ class ReclamationController extends Controller
     {
         $this->verifierAdmin();
 
+        $request->merge([
+            'recherche' => is_string($request->recherche)
+                ? trim($request->recherche)
+                : $request->recherche,
+        ]);
+
         $request->validate([
-            'statut' => 'nullable|in:en_attente,traitee,rejetee',
-            'recherche' => 'nullable|string|max:255',
+            'statut' => ['nullable', 'in:en_attente,traitee,rejetee'],
+            'recherche' => ['nullable', 'string', 'min:2', 'max:100'],
+        ], [
+            'statut.in' => 'Le statut sélectionné est invalide.',
+            'recherche.string' => 'La recherche doit être un texte valide.',
+            'recherche.min' => 'La recherche doit contenir au moins 2 caractères.',
+            'recherche.max' => 'La recherche ne doit pas dépasser 100 caractères.',
         ]);
 
         $query = Reclamation::with([
@@ -55,10 +66,7 @@ class ReclamationController extends Controller
             'rejetee' => Reclamation::where('statut', 'rejetee')->count(),
         ];
 
-        return view('admin.reclamations.index', compact(
-            'reclamations',
-            'statistiques'
-        ));
+        return view('admin.reclamations.index', compact('reclamations', 'statistiques'));
     }
 
     public function show(Reclamation $reclamation)
@@ -79,19 +87,45 @@ class ReclamationController extends Controller
     {
         $this->verifierAdmin();
 
+        $request->merge([
+            'reponse' => is_string($request->reponse)
+                ? trim($request->reponse)
+                : $request->reponse,
+        ]);
+
         $validated = $request->validate([
-            'statut' => 'required|in:en_attente,traitee,rejetee',
-            'reponse' => 'required_if:statut,traitee,rejetee|nullable|string|min:3|max:5000',
+            'statut' => [
+                'bail',
+                'required',
+                'string',
+                'in:en_attente,traitee,rejetee',
+            ],
+            'reponse' => [
+                'nullable',
+                'string',
+                'required_if:statut,traitee,rejetee',
+                'min:10',
+                'max:2000',
+            ],
+        ], [
+            'statut.required' => 'Veuillez sélectionner un statut.',
+            'statut.string' => 'Le statut doit être valide.',
+            'statut.in' => 'Le statut sélectionné est invalide.',
+            'reponse.required_if' => 'Veuillez saisir une réponse avant de traiter ou rejeter cette réclamation.',
+            'reponse.string' => 'La réponse doit contenir du texte valide.',
+            'reponse.min' => 'La réponse doit contenir au moins 10 caractères.',
+            'reponse.max' => 'La réponse ne doit pas dépasser 2000 caractères.',
         ]);
 
         $reclamation->update([
             'statut' => $validated['statut'],
-            'reponse' => $validated['reponse'] ?? null,
-            'date_traitement' => $validated['statut'] === 'en_attente'
+            'reponse' => $validated['statut']==='en_attente'
+                ? null
+                : $validated['reponse'],
+            'date_traitement' => $validated['statut']==='en_attente'
                 ? null
                 : now(),
         ]);
-
         return redirect()
             ->route('admin.reclamations.show', $reclamation)
             ->with('success', 'La réclamation a été mise à jour avec succès.');
